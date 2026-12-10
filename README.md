@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Readme_img/synapse-banner.jpg" alt="Synapse — Local-First Knowledge Graph, Live Markdown, Plugins & Git Sync" width="100%" />
+<img src="Readme_img/synapse-banner.png" alt="Synapse — Local-First Knowledge Graph, Live Markdown, Plugins & Git Sync" width="100%" />
 
 <br />
 
@@ -42,7 +42,7 @@ O **Synapse** é um aplicativo desktop **local-first** construído em **Electron
 ## 🖥️ Demonstração
 
 <div align="center">
-  <img src="Readme_img/synapse-ecosystem.jpg" alt="Ecossistema Modular do Synapse" width="100%" />
+  <img src="Readme_img/synapse-ecosystem.png" alt="Ecossistema Modular do Synapse" width="100%" />
   <br />
   <sub><em>Arquitetura modular do Synapse: Live Markdown, Grafo 2D/3D/Radial, JSON Canvas, Meta Cofre + Git, Plugins TS/CSS/HTML e Smart Projects AI.</em></sub>
 </div>
