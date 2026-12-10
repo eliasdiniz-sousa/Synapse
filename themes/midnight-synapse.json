@@ -1,0 +1,20 @@
+{
+  "name": "Midnight Synapse (Exemplo JSON)",
+  "colors": {
+    "bgBase": "#050912",
+    "bgSurface": "#0a1020",
+    "bgElevated": "#101930",
+    "bgOverlay": "#162240",
+    "borderSubtle": "#1b2a4a",
+    "borderStrong": "#2a4070",
+    "textPrimary": "#e8eef9",
+    "textSecondary": "#9ab0d4",
+    "textMuted": "#62789e",
+    "accent": "#4da3ff",
+    "accentHover": "#70b6ff",
+    "onAccent": "#040914",
+    "graphNode": "#58a6ff",
+    "graphNodeActive": "#93c5fd",
+    "graphEdge": "#28416e"
+  }
+}

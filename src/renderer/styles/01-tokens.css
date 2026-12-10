@@ -1,0 +1,103 @@
+/* ==========================================================================
+   CAMADA 1 & 2: Design Tokens em 3 Camadas (Abyssal Observatory - Dark Default)
+   Sobrescritos dinamicamente em tempo real via JSON de tema ou Omarchy.
+   ========================================================================== */
+
+:root {
+  /* Camada 1: Primitivos cromáticos padrão (Preto puxado para azul bem escuro) */
+  --prim-bg-base: oklch(0.145 0.026 258);
+  --prim-bg-surface: oklch(0.178 0.028 258);
+  --prim-bg-elevated: oklch(0.218 0.032 257);
+  --prim-bg-overlay: oklch(0.255 0.036 256);
+
+  --prim-border-subtle: oklch(0.275 0.038 257);
+  --prim-border-strong: oklch(0.355 0.048 256);
+
+  --prim-text-primary: oklch(0.945 0.014 252);
+  --prim-text-secondary: oklch(0.745 0.032 254);
+  --prim-text-muted: oklch(0.565 0.035 255);
+
+  --prim-accent: oklch(0.715 0.148 242);
+  --prim-accent-hover: oklch(0.775 0.135 240);
+  --prim-on-accent: oklch(0.14 0.028 258);
+
+  --prim-success: oklch(0.76 0.15 162);
+  --prim-warning: oklch(0.81 0.15 82);
+  --prim-danger: oklch(0.68 0.18 24);
+  --prim-info: oklch(0.75 0.13 225);
+
+  --prim-graph-node: oklch(0.72 0.148 242);
+  --prim-graph-node-active: oklch(0.84 0.105 235);
+  --prim-graph-edge: oklch(0.36 0.058 252);
+
+  /* Camada 2: Tokens Semânticos (usados pelos componentes) */
+  --color-bg-base: var(--prim-bg-base);
+  --color-bg-sidebar: color-mix(in srgb, var(--prim-bg-base) 64%, #000000);
+  --color-bg-surface: var(--prim-bg-surface);
+  --color-bg-elevated: var(--prim-bg-elevated);
+  --color-bg-overlay: var(--prim-bg-overlay);
+
+  --color-border-subtle: var(--prim-border-subtle);
+  --color-border-strong: var(--prim-border-strong);
+  --color-top-highlight: color-mix(in srgb, var(--color-text-primary) 7%, transparent);
+
+  --color-text-primary: var(--prim-text-primary);
+  --color-text-secondary: var(--prim-text-secondary);
+  --color-text-muted: var(--prim-text-muted);
+
+  --color-accent: var(--prim-accent);
+  --color-accent-hover: var(--prim-accent-hover);
+  --color-on-accent: var(--prim-on-accent);
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  --color-accent-border: color-mix(in srgb, var(--color-accent) 42%, transparent);
+
+  --color-hover-bg: color-mix(in srgb, var(--color-text-primary) 6%, transparent);
+  --color-active-bg: color-mix(in srgb, var(--color-accent) 16%, transparent);
+
+  --color-success: var(--prim-success);
+  --color-warning: var(--prim-warning);
+  --color-danger: var(--prim-danger);
+  --color-info: var(--prim-info);
+
+  --color-graph-node: var(--prim-graph-node);
+  --color-graph-node-active: var(--prim-graph-node-active);
+  --color-graph-edge: var(--prim-graph-edge);
+
+  /* Tipografia com papéis definidos */
+  --font-ui: 'Inter', 'Plus Jakarta Sans', 'Noto Sans', system-ui, -apple-system, sans-serif;
+  --font-reading: 'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+
+  --editor-font-size: 16px;
+  --doc-zoom: 1;
+  --ui-zoom: 1;
+  --editor-max-width: 800px;
+
+  /* Dimensões estruturais (Camada 3) */
+  --titlebar-height: 30px;
+  --activitybar-width: 48px;
+  --tabbar-height: 38px;
+
+  /* Raios e Sombras físicas em 2 camadas */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-elevated:
+    0 2px 6px rgba(0, 0, 0, 0.36),
+    0 14px 34px rgba(0, 0, 0, 0.52);
+  --shadow-subtle:
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 4px 12px rgba(0, 0, 0, 0.24);
+
+  --transition-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-normal: 190ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-normal: 0ms;
+  }
+}

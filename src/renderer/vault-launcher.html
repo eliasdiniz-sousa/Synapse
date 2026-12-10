@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: file:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Synapse — Selecionar Cofre</title>
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      .launcher-shell {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        border: 1px solid var(--color-border-subtle);
+        overflow: hidden;
+      }
+      .launcher-titlebar {
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px 0 12px;
+        -webkit-app-region: drag;
+        background: var(--color-bg-surface);
+        border-bottom: 1px solid var(--color-border-subtle);
+      }
+      .launcher-titlebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-text-secondary);
+      }
+      .launcher-body {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+      }
+      .launcher-recent {
+        width: 225px;
+        border-right: 1px solid var(--color-border-subtle);
+        background: var(--color-bg-surface);
+        padding: 16px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        overflow-y: auto;
+      }
+      .launcher-recent-title {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--color-text-muted);
+        padding: 0 6px;
+      }
+      .launcher-recent-item {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 8px 10px;
+        border-radius: var(--radius-md);
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--color-text-primary);
+        cursor: pointer;
+        text-align: left;
+      }
+      .launcher-recent-item:hover {
+        background: var(--color-bg-elevated);
+        border-color: var(--color-border-subtle);
+      }
+      .launcher-recent-path {
+        font-size: 11px;
+        color: var(--color-text-muted);
+        word-break: break-all;
+      }
+      .launcher-main {
+        flex: 1;
+        padding: 26px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+        overflow-y: auto;
+      }
+      .launcher-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+      }
+      .launcher-logo {
+        width: 68px;
+        height: 68px;
+        background-color: var(--color-accent);
+        -webkit-mask-image: url('./assets/logo.png');
+        mask-image: url('./assets/logo.png');
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        filter: drop-shadow(0 0 14px color-mix(in srgb, var(--color-accent) 42%, transparent));
+      }
+      .launcher-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .launcher-card {
+        background: var(--color-bg-surface);
+        border: 1px solid var(--color-border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .launcher-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .launcher-card-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0;
+      }
+      .launcher-card-desc {
+        font-size: 12px;
+        color: var(--color-text-muted);
+        margin: 0;
+      }
+      .launcher-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .launcher-error {
+        font-size: 12px;
+        color: var(--color-danger);
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="launcher-shell">
+      <header class="launcher-titlebar">
+        <span class="launcher-titlebar-brand">
+          <span>Synapse</span>
+        </span>
+        <div class="window-controls">
+          <button id="btn-launcher-close" class="win-btn win-btn-close" type="button" title="Fechar"></button>
+        </div>
+      </header>
+      <div class="launcher-body">
+        <aside id="launcher-recent-panel" class="launcher-recent" hidden>
+          <div class="launcher-recent-title">Cofres recentes</div>
+          <div id="launcher-recent-list"></div>
+        </aside>
+        <main class="launcher-main">
+          <div class="launcher-hero">
+            <div class="launcher-logo" role="img" aria-label="Synapse"></div>
+            <h1 style="margin:4px 0 0;font-size:20px;">Bem-vindo ao Synapse</h1>
+            <p class="launcher-card-desc">Crie um novo cofre ou abra uma pasta existente no seu computador para iniciar.</p>
+          </div>
+
+          <div class="launcher-actions">
+            <div class="launcher-card">
+              <div class="launcher-card-head">
+                <div>
+                  <h2 class="launcher-card-title">Criar novo cofre</h2>
+                  <p class="launcher-card-desc">Cria uma nova pasta de conhecimento com nota inicial.</p>
+                </div>
+              </div>
+              <div class="launcher-row">
+                <input id="inp-vault-name" type="text" class="text-input" placeholder="Nome do cofre (ex.: Meu Segundo Cérebro)" style="flex:1;" />
+                <button id="btn-create-vault" type="button" class="btn btn-primary">Criar e Abrir</button>
+              </div>
+              <div class="launcher-row">
+                <input id="inp-vault-parent" type="text" class="text-input" readonly style="flex:1;font-size:12px;opacity:0.85;" />
+                <button id="btn-pick-parent" type="button" class="btn">Pasta...</button>
+              </div>
+            </div>
+
+            <div class="launcher-card">
+              <div class="launcher-card-head">
+                <div>
+                  <h2 class="launcher-card-title">Abrir pasta como cofre</h2>
+                  <p class="launcher-card-desc">Selecione uma pasta já existente no PC (Markdown, Obsidian ou Ai Nexus).</p>
+                </div>
+                <button id="btn-open-existing" type="button" class="btn">Abrir pasta...</button>
+              </div>
+            </div>
+
+            <p id="launcher-error" class="launcher-error" hidden></p>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script type="module" src="./vault-launcher.js"></script>
+  </body>
+</html>
