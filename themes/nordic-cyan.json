@@ -1,0 +1,20 @@
+{
+  "name": "Nordic Glacier (Exemplo JSON)",
+  "colors": {
+    "bgBase": "#0b1218",
+    "bgSurface": "#101a23",
+    "bgElevated": "#162430",
+    "bgOverlay": "#1d2f3f",
+    "borderSubtle": "#223648",
+    "borderStrong": "#314d66",
+    "textPrimary": "#e6f1f8",
+    "textSecondary": "#9db8cb",
+    "textMuted": "#68859a",
+    "accent": "#38bdf8",
+    "accentHover": "#7dd3fc",
+    "onAccent": "#06131c",
+    "graphNode": "#38bdf8",
+    "graphNodeActive": "#bae6fd",
+    "graphEdge": "#26465c"
+  }
+}

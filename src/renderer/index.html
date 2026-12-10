@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-eval'; img-src 'self' data: file:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Synapse</title>
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="synapse-shell">
+      <!-- Barra superior frameless discreta (arrastavel no Hyprland/Omarchy) -->
+      <header id="titlebar" class="titlebar" role="banner">
+        <div class="titlebar-left">
+          <span class="titlebar-brand">
+            <img class="titlebar-logo synapse-brand-logo" src="./assets/logo.png" alt="Synapse" />
+            <span class="titlebar-name">Synapse</span>
+          </span>
+          <span id="titlebar-context" class="titlebar-context"></span>
+        </div>
+        <div class="titlebar-right">
+          <button id="titlebar-git-badge" class="titlebar-badge titlebar-git-badge" type="button" title="Sincronização Git" hidden></button>
+          <span id="titlebar-theme-badge" class="titlebar-badge" title="Tema ativo"></span>
+          <div class="window-controls" role="group" aria-label="Controles da janela">
+            <button
+              id="btn-win-min"
+              class="win-btn"
+              type="button"
+              aria-label="Minimizar janela"
+              title="Minimizar"
+            ></button>
+            <button
+              id="btn-win-max"
+              class="win-btn"
+              type="button"
+              aria-label="Maximizar ou restaurar janela"
+              title="Maximizar"
+            ></button>
+            <button
+              id="btn-win-close"
+              class="win-btn win-btn-close"
+              type="button"
+              aria-label="Fechar Synapse"
+              title="Fechar"
+            ></button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Corpo principal: Activity Bar + View ativa -->
+      <div class="shell-body">
+        <nav
+          id="activity-bar"
+          class="activity-bar"
+          aria-label="Navegacao principal"
+        ></nav>
+
+        <!-- Secao 1: PAINEL (Navegador Lateral + Tabs/Split/Grafo/Editor) -->
+        <section
+          id="section-panel"
+          class="app-section is-active"
+          aria-label="Painel do Cofre"
+        >
+          <aside
+            id="vault-sidebar"
+            class="vault-sidebar"
+            aria-label="Navegador de arquivos do cofre"
+          ></aside>
+          <div
+            id="vault-sidebar-resizer"
+            class="sidebar-resizer"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Redimensionar navegador de arquivos"
+            tabindex="0"
+          ></div>
+          <main id="workspace-main" class="workspace-main">
+            <button
+              id="btn-reopen-sidebar"
+              class="reopen-sidebar-btn is-hidden"
+              type="button"
+              aria-label="Mostrar navegador de arquivos"
+              title="Mostrar navegador de arquivos (Ctrl+B)"
+            ></button>
+            <div id="workspace-root" class="workspace-root"></div>
+          </main>
+        </section>
+
+        <!-- Secao 2: PROJETOS (Submenu Projetos + Submenu Central) -->
+        <section
+          id="section-projects"
+          class="app-section"
+          aria-label="Gerenciador de Projetos"
+          hidden
+        ></section>
+
+        <!-- Secao 3: USUARIO (Perfil Local + Estatisticas do Cofre) -->
+        <section
+          id="section-user"
+          class="app-section"
+          aria-label="Perfil do Usuário"
+          hidden
+        ></section>
+
+        <!-- Secao 4: CONFIGURACOES -->
+        <section
+          id="section-settings"
+          class="app-section"
+          aria-label="Configuracoes do Synapse"
+          hidden
+        ></section>
+      </div>
+    </div>
+
+    <!-- Camadas flutuantes: Context Menu, Modal/Pesquisa e Toasts -->
+    <div id="context-menu-layer"></div>
+    <div id="modal-layer"></div>
+    <div
+      id="toast-layer"
+      class="toast-layer"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <script type="module" src="./bundle.js"></script>
+  </body>
+</html>

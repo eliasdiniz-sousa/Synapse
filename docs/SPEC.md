@@ -1,0 +1,33 @@
+O Synapse sera uma verção do obsidian feita sobre medida para mim o Elias, ele sera feito em Electron com HTML, CSS e TypeScript.
+Quero que ele tenha uma interface bonita e quero que ele tenha uma função que acompanhe o tema do meu computador, ou seja quero que ele tenha uma função para ler um arquivo
+.json com informações de temas para ele usar as cores que eu quero, mas se isso n estiver selecionado ele vai ter o tema escuro normal, um preto puxado para o azul mas bem escuro, quero que este projeto seja bem modular para que eu possa adicionar mais coisas a ele, e seja facil de fazer isso, crie um codigo limpo e legivel para outros agentes tambem poderem modificar e adicionarem a este programa, pode fazer perguntas sobre o projeto, faça varias perguntas para que vc saiba bem oque eu realmente quero.
+
+FUNÇÔES--
+-Arquivos .md
+o Synapse tera suporte total a leitura de arquivos .md com formatação bonita, ou seja ele vai ter suporte a formtações de tipo tipos de letra seja em negrito ou outras coisas do tipo, a tabelas e outras funções para que os documentos possam ser mais legiveis e completos.
+
+-Vizualisação em grafo
+O Synapse tera uam função de ler as conexões entre meus documentos em formato de grafo onde cada ponto é um documento e cada linha que liga esses documentos é uma ligação entre eles, esse grafo tera formatos como o 2d onde eu tenho uma vizualisação em 2d dos pontos na tela e suas ligações, eu posso mover esse botoes e ver ele se reagrupando com os outros, eu posso dar zoom in e zoom out e eu posso clicar e segurar o botão esquerdo do mause para arrastar a tela, onde se eu dei mutio zom eu conssigo mover a camera 2d corretamente. 3D onde eu tenho uma vizualização em 3d dos docuemntos e suas ligações, as mesmas funções de movimentação do grafo 2d porem eu conssigo usar o wasd para mover a camera corretamente, e o zom da camera aponta para meu mouse, ou seja o zom não é apenas um zoom comum que a camera se aproxima, o zoom vai olhar e dar zoom  no lugar que meu mouse esta apontando. A vizualisação em grafo tera algumas funções de tipo, n aparecer mais os nomes dos documentos, ou eles aparecerem apenas a uma certa proximidade ou zoom da camera seja 2d ou 3d. eu quero que quando eu abra uma tela em grafo os pontos vão surgindo com o tempo um por 1, com 1 segundo de atrazo entre eles para ficar uma animação bonita
+
+-Vizualização dos arquivos
+Quando eu abrir o diretorio do meu cofre para que o Synapse me mostre os documentos, eu quero poder ver a arvore de pastas do lado esquerdo da tela para eu ver as pastas documentos e navegar entre eles, quero poder criar arquivos, pastas e tauz, deletalas ou abrir os documentos para escrever neles
+
+MENUS-
+-Painel
+nele eu tenho as funções principais, eu posso navegar pelos meus arquivos na lateral esquerda, eu posso mover com o mause o tamanho deste menu segurando a lateral dele e movendo para a esquedo ou para a direita e eu posso apertar um botão no canto superior direto para fechar este menu, ai ele fecha e fica este mesmo botão no canto superios esquero da tela para eu mostrar novamente o meu navegador de arquivos, se eu clicar com o botão direito neste menu ele abre uma janela acima do lugar onde eu cliquei, se caso não tenha espaço ele cria a janela abaixo de onde eu cliquei se eu tiver clicando em cima de uma pasta eu tenho essas ações[criar documento, excluir pasta. copiar pasta, criar pasta], caso eu clique em cima de um documento eu tenho essas ações[deletar, copiar], porem tem algumas funções que sempre são mostradas neste menu comoa opção de "colar", onde eu colo algo que eu tenha copiado no programa, como um documento, ou arquivo, neste menu ele mostra o nome do vault na parte de cima e ai sim no resto da tela eu tenho meus documentos e pastas. No resto da tela ou seja no menu central eu posso ler os documentos que eu cliquei em cima, eu posso ver minha vizualização em grafo, e cado eu n tenha nada disso mostrando, eu tenho as opções de[criar documento"cria um documento na pasta que eu cliquei por ultimo, ou seja a selecionada, porque toda ves que eu clicar em uma pasta eu seleciono ela, abrir grafo, onde eu tenho a vizualização em grafo e pesquisar um documento"onde eu abro uma janela para eu pesquisar o nome de um documento no diretorio do meu cofre] todas estas opções ficam na paste central deste menu uma do lado da outra com um icone em cima e o node em baixo, seja "Grafo", "Novo documento" e "pesquisar", no menu central eu tenho um sistema de tabs onde na parte de cima deste menu ou melhor submenu eu posso alterar entre as minhas tabs seja entre documentos que eu estou lendo ou entre uma tab com um documento e uma com a vizualização em grafo, e cado eu segure com o mouse no botão para eu abrir a tab, arras tar e soltar em alguma parte da tela ele abre os dois em tema dividia, se for na parte de baixo ele abre na parte de baixo se for na esquerda, abre na esquerda e por ai vai.
+
+-Projetos
+Onde eu posso estruturar, criar e ver meus projetos, neste menu eu tenho dois submenus: Projetos
+Onde tem listado todos os meus projetos e quando eu clico em um destes projetos na lista ele abre um documento no submenu central mostrando sobre oque é este projeto e coisas do tipo.
+Central
+Onde eu posso vizaulizar o .md dos projetos, e eu posso criar um novo projeto. quando este menu não mostra nada ele tem duas opções de criar projetos, uma chamada, Create Projet onde ele apenas cria a pasta do projeto tanto no cofre para eu documentar, quando no meu arquivo projetos no meu pc, ai eu escolho um nome, e escrevo brevemente sobre ele em um arquivo chamdo VaultProj.md que fica na raiz do projeto e é ele que abre quando eu clico em um projeto listado no submenu Projetos, e Create Smart Project onde eu tenho um menu novo onde eu coloco o nome do projeto par ele fazer o mesmo doque já é feito no botão Create Project porem ele abre um chat com o meu antigracity cli, onde eu escrevo como é o projeto e tauz, ai ele cria da melhor forma possivel o meu docuento VaultProj.md e um documento chamado Plan.md que fica no diretorio raiz do projeto e tem um plano de como a ia que eu escolher deve fazer este projeto, parecido com este docuemento aqui.
+
+-CONFIGURAÇÕES
+Neste menu eu tenho opções comuns tipo alterar o diretorio do meu cofre, selecionar um documento ,json para ser as informações sobre as cores e o tema do app"somente se eu quiser caso esta opção esteja vazia o app vai ficar com o tema escuro msm normal e outras configurações normais, pode ser criativo sobre essas configurações
+
+INTERFACE-
+-Activity Bar
+vai ser uma barra na extrema esquerda que nem a do vs code, nela eu tenho acessos a alguns menus, tipo o PAINEL, PROJETOS, CONFIGURAÇÔES
+
+
+Part-2
